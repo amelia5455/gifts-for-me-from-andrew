@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amelia&#39;s Stocking (for Andrew)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, a little silly, a note from a friend
+   IDEA: a stocking hung on a green argyle ground; it gets stuffed, then everything pops back out into a list
+   PICTURE: the real red velvet stocking cutout, items dropping in behind its cuff
+   COLOUR and TYPE: Amelia's green argyle with gold stars, white paper, forest green ink, star gold highlights, the red stocking as the one warm note; Fraunces italic + IBM Plex Sans
+   LAYOUT: one centered stage, then a paper sheet of item cards on the blanket */
+:root{color-scheme:light dark;
+  --base:#29573a;--gold:#f1b791;
+  --paper:light-dark(#ffffff,#13241a);--ink:light-dark(#18301f,#eef3ec);--muted:light-dark(#566b5c,#a9bdae);
+  --accent:light-dark(#245a37,#f1b791);--leaf:light-dark(#245a37,#7fc79a);--line:light-dark(#e2ebe3,#26402e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;
+  background:var(--base) url(argyle.jpg) 0 0/178px 247px repeat}
+h1,h2{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+
+/* stage */
+#stage{position:fixed;inset:0;z-index:10;display:grid;place-items:center;
+  background:var(--base) url(argyle.jpg) 0 0/178px 247px repeat;padding:24px}
+.stage-in{display:grid;justify-items:center;gap:clamp(12px,3vh,28px);width:100%}
+.hello{text-align:center}
+.hello{color:#fff6ef;text-shadow:0 2px 12px rgba(6,24,12,.5)}
+.hello p{margin:0 0 6px;font-weight:500;opacity:.85}
+.hello h1{font-size:clamp(34px,6vw,52px)}
+.stocking{position:relative;width:min(250px,48vw,29vh);aspect-ratio:393/778;margin-top:clamp(40px,9vh,90px);transform-origin:19% 0}
+.stocking img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none;
+  filter:drop-shadow(0 20px 24px rgba(6,22,12,.55))}
+.stocking .items{position:absolute;inset:0;z-index:2;clip-path:polygon(-80% -400%,180% -400%,180% 9.2%,-80% 9.2%)}
+.it{position:absolute;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0}
+.it .r{width:100%;height:100%;transform-origin:50% 100%;filter:drop-shadow(-2px 4px 5px rgba(6,22,12,.4))}
+
+.it svg,.art svg{width:100%;height:100%;display:block;overflow:visible}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:44px}
+button,.btn{font:600 15px/1 "IBM Plex Sans",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button.primary{background:var(--gold);border-color:var(--gold);color:#18301f}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ghost{border-color:transparent;background:transparent;color:#fff6ef;text-decoration:underline;text-underline-offset:3px}
+
+/* list */
+main{padding:clamp(20px,4vw,56px) max(4vw,12px) 64px}
+.sheet{max-width:1080px;margin:0 auto;background:var(--paper);border-radius:22px;padding:clamp(22px,4vw,48px);
+  box-shadow:0 30px 70px rgba(6,22,12,.5)}
+header.top{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,32px);align-items:center;padding-bottom:clamp(20px,3vw,32px);border-bottom:2px dashed var(--line)}
+header.top img{width:clamp(64px,9vw,92px);display:block}
+header.top p{margin:6px 0 0;color:var(--muted);max-width:56ch}
+header.top h2{font-size:clamp(30px,5vw,48px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-weight:500}
+.meta b{font-family:"IBM Plex Mono",monospace;color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(20px,3vw,32px);list-style:none;padding:0}
+.card{border:2px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-rows:auto 1fr auto;gap:12px;background:var(--paper)}
+.art{aspect-ratio:1;border-radius:12px;background:light-dark(#f2f6f1,#1c3223);display:grid;place-items:center}
+.fitbox{display:grid}.fitbox img{object-fit:contain}
+.card h3{margin:0;font-size:18px;line-height:1.25}
+.card p{margin:4px 0 0;color:var(--muted);font-size:15px;white-space:pre-line}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font:500 16px "IBM Plex Mono",monospace;white-space:nowrap}
+.store{font-size:13px;color:var(--muted)}
+.card .btn{min-height:40px;padding:0 14px;font-size:14px}
+.arr{display:inline-block;transition:transform .2s ease}
+.card .btn:hover .arr,.card .btn:focus-visible .arr{transform:translate(3px,-3px)}
+.card .btn{background:light-dark(#f2f6f1,#1c3223);transition:background .2s ease,box-shadow .2s ease}
+.card .btn:hover,.card .btn:focus-visible{background:#fff;color:#18301f;box-shadow:0 4px 14px rgba(6,22,12,.14)}
+.card.got{opacity:.5}.card.got h3{text-decoration:line-through}
+.tick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);cursor:pointer;min-height:32px}
+.tick input{width:18px;height:18px;accent-color:var(--leaf)}
+.fade{opacity:0;transform:translateY(10px)}
+.foot{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+@media(max-width:600px){header.top{grid-template-columns:1fr}header.top img{width:64px}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="stage-in">
+    <div class="hello"><p>For Andrew, from Amelia</p><h1>Help me fill my stocking</h1></div>
+    <div class="stocking" id="basket">
+      <img src="stocking.webp" alt="A red velvet Christmas stocking with a big bow and Christmas stitched on the cuff">
+      <div class="items" id="bItems"></div>
+    </div>
+    <div class="btns" id="btns"><button class="primary" id="go">Fill the stocking</button><button class="ghost" id="skip">Skip to the list</button></div>
+  </div>
+</div>
+
+<main>
+  <div class="sheet" id="sheet">
+    <header class="top">
+      <img src="stocking.webp" alt="">
+      <div>
+        <h2>What goes in my stocking</h2>
+        <p>Anything off this list makes me happy. Click through for the exact one I mean, and tick it off once it's yours so you don't double up.</p>
+        <div class="meta" id="meta"></div>
+      </div>
+    </header>
+    <ul class="grid" id="grid"></ul>
+    <div class="foot"><span>Everything here is the real thing.</span><button id="again">Fill it again</button></div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+// ---- Edit this list. art: one of the drawings below, or img: "photo.png" (a transparent cutout looks best)
+const ITEMS=[
+  {name:"Toyo Steel cantilever toolbox",note:"ST-350 in Fujimurasaki, the light purple one. Two-level steel box that opens out like a staircase.",price:144.90,store:"Toyo Steel",url:"https://www.toyosteel.jp/en/collections/allitem/products/st-350-fm",img:"toolbox.webp",ar:1.418,w:44,spot:[46,34],tilt:-6,z:1},
+  {name:"Spiral Coaster Set",note:"Silver. Set of four, sand-cast aluminum plated in nickel.",price:85,store:"Sophie Lou Jacobsen",url:"https://sophieloujacobsen.com/products/spiral-coasters?variant=45803326505004",img:"coasters.webp",ar:1.587,w:38,spot:[68,34],tilt:8,z:2},
+  {name:"Diptyque Ambre candle",note:"The Medium size, 10.6 oz, in the amber glass.",price:130,store:"Diptyque",url:"https://us.diptyqueparis.com/en-us/products/medium-candle-ambre-amber-aba3",img:"candle.webp",ar:0.71,w:24,spot:[26,34],tilt:-5,z:1}
+];
+// spots along the cuff opening, % of stocking box (x, y); the stocking hides everything below y 9.2
+const SPOTS=[[30,6.5],[50,7.5],[66,6.5],[18,8],[42,6],[58,8],[24,7],[70,7]];
+// the stocking is shot straight on, so items stand upright
+const lean=(t,x=0)=>`perspective(520px) rotateX(${x}deg) rotate(${t}deg)`;
+const TILT=[-4,3,-2,4,-3,2,-2,3];
+
+const ART={
+orchid:`<svg viewBox="0 0 100 100"><path d="M50 62C48 40 52 28 60 16" stroke="#3d7a4a" stroke-width="2.5" fill="none"/><g fill="#e0438a"><ellipse cx="60" cy="18" rx="9" ry="6"/><ellipse cx="48" cy="30" rx="10" ry="7"/><ellipse cx="62" cy="36" rx="9" ry="6"/></g><g fill="#fff3a8"><circle cx="60" cy="18" r="2.4"/><circle cx="48" cy="30" r="2.6"/><circle cx="62" cy="36" r="2.4"/></g><path d="M38 66c-6-6-14-6-18-2 8 0 12 3 18 6zM58 66c8-7 18-6 22-1-9-1-14 2-22 6z" fill="#3d9a5a"/><path d="M30 64h40l-5 30H35z" fill="#f2e8dc"/><path d="M30 64h40l-1 6H31z" fill="#d9c9b6"/></svg>`,
+mug:`<svg viewBox="0 0 100 100"><path d="M68 44c14 0 14 24 0 24" stroke="#4c8fd6" stroke-width="7" fill="none"/><rect x="22" y="32" width="48" height="56" rx="8" fill="#5aa0e6"/><rect x="22" y="32" width="12" height="56" rx="6" fill="#8cc0f2"/><g fill="#2f6fae" opacity=".55"><circle cx="44" cy="50" r="1.6"/><circle cx="56" cy="62" r="1.6"/><circle cx="40" cy="72" r="1.4"/><circle cx="60" cy="78" r="1.6"/><circle cx="50" cy="42" r="1.2"/></g><ellipse cx="46" cy="32" rx="24" ry="4" fill="#3b78b8"/><path d="M40 22c-4-6 4-8 0-14M52 22c-4-6 4-8 0-14" stroke="#c9a0b0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></svg>`,
+candle:`<svg viewBox="0 0 100 100"><path d="M50 14c6 7 6 13 0 16-6-3-6-9 0-16z" fill="#ffb02e"/><path d="M50 20c3 4 3 7 0 9-3-2-3-5 0-9z" fill="#fff2a6"/><rect x="49" y="29" width="2" height="9" fill="#333"/><rect x="26" y="36" width="48" height="56" rx="7" fill="#e9dfee" opacity=".9"/><rect x="29" y="40" width="42" height="49" rx="5" fill="#b85a86"/><rect x="31" y="56" width="38" height="20" rx="2" fill="#fff8ef"/><path d="M42 66c4-6 12-6 16 0-4 5-12 5-16 0z" fill="#7a2e5a"/><rect x="29" y="40" width="7" height="49" rx="3" fill="#fff" opacity=".35"/></svg>`,
+camera:`<svg viewBox="0 0 100 100"><rect x="12" y="32" width="76" height="46" rx="7" fill="#ffd23a"/><rect x="12" y="58" width="76" height="20" rx="6" fill="#e6402e"/><rect x="18" y="38" width="16" height="10" rx="2" fill="#2a1a1f"/><circle cx="58" cy="54" r="15" fill="#2a1a1f"/><circle cx="58" cy="54" r="9" fill="#4a5a74"/><circle cx="54" cy="50" r="3" fill="#fff" opacity=".7"/><rect x="72" y="26" width="10" height="7" rx="2" fill="#2a1a1f"/><rect x="12" y="32" width="76" height="6" rx="3" fill="#fff" opacity=".3"/></svg>`,
+book:`<svg viewBox="0 0 100 100"><g transform="rotate(-8 50 50)"><rect x="24" y="14" width="54" height="74" rx="3" fill="#f7efe1"/><rect x="22" y="12" width="52" height="74" rx="3" fill="#2f7d4f"/><rect x="22" y="12" width="7" height="74" rx="2" fill="#225c3a"/><rect x="36" y="26" width="30" height="4" rx="2" fill="#fde6ee"/><rect x="36" y="34" width="22" height="3" rx="1.5" fill="#fde6ee" opacity=".7"/><circle cx="50" cy="60" r="9" fill="#f5a3c0"/><circle cx="50" cy="60" r="3.5" fill="#ffd23a"/></g></svg>`,
+beanie:`<svg viewBox="0 0 100 100"><circle cx="50" cy="20" r="10" fill="#e7f3ea"/><path d="M18 66c0-26 14-40 32-40s32 14 32 40z" fill="#4ea86b"/><g stroke="#3a8a55" stroke-width="2.5"><path d="M34 34v32M50 28v38M66 34v32M26 46v20M74 46v20"/></g><rect x="14" y="62" width="72" height="20" rx="6" fill="#3a8a55"/><g stroke="#2d7046" stroke-width="2.5"><path d="M22 64v16M30 64v16M38 64v16M46 64v16M54 64v16M62 64v16M70 64v16M78 64v16"/></g></svg>`
+};
+// every card image covers the same area of its square, whatever its shape
+const FILL=.42;
+function fit(it){const ar=it.ar||1;let w=Math.sqrt(FILL*ar),h=Math.sqrt(FILL/ar);const k=Math.min(1,.86/w,.86/h);return [w*k,h*k]}
+const artFit=it=>{const [w,h]=fit(it);return `<div class="fitbox" style="width:${w*100}%;height:${h*100}%">${art(it)}</div>`};
+const art=i=>i.img?`<img src="${esc(i.img)}" alt="" style="width:100%;height:100%;object-fit:contain">`:(ART[i.art]||ART.mug);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+const $=s=>document.querySelector(s);
+const stage=$('#stage'),bItems=$('#bItems'),basket=$('#basket'),grid=$('#grid'),sheet=$('#sheet');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let got={};try{got=JSON.parse(localStorage.getItem('andrew-stocking')||'{}')}catch(e){}
+
+// basket items
+ITEMS.forEach((it,i)=>{it.tilt??=TILT[i%8]});
+bItems.innerHTML=ITEMS.map((it,i)=>{const s=it.spot||SPOTS[i%SPOTS.length];return `<div class="it" style="left:${s[0]}%;top:${s[1]}%;z-index:${i<3?1:2}${it.w?`;width:${it.w}%`:''}${it.z?`;z-index:${it.z}`:''}"><div class="r" style="transform:${lean(it.tilt)}">${art(it)}</div></div>`}).join('');
+const itEls=[...bItems.children];
+
+// list
+const total=ITEMS.reduce((a,b)=>a+(+b.price||0),0);
+$('#meta').innerHTML=`<span><b>${ITEMS.length}</b> things</span><span>about <b>$${Math.round(total)}</b> all together</span>`;
+grid.innerHTML=ITEMS.map((it,i)=>`<li class="card${got[i]?' got':''}" data-i="${i}"><div class="art"></div>
+  <div class="fade"><h3>${esc(it.name)}</h3><p>${esc(it.note)}</p></div>
+  <div class="fade"><div class="row"><span class="price">$${esc(Number(it.price).toFixed(it.price%1?2:0))}</span><span class="store">${esc(it.store)}</span></div>
+  <div class="row" style="margin-top:10px"><a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">See it <span class="arr" aria-hidden="true">↗</span></a>
+  <label class="tick"><input type="checkbox" ${got[i]?'checked':''}> Got it</label></div></div></li>`).join('');
+grid.addEventListener('change',e=>{const c=e.target.closest('.card');if(!c)return;got[c.dataset.i]=e.target.checked;c.classList.toggle('got',e.target.checked);try{localStorage.setItem('andrew-stocking',JSON.stringify(got))}catch(err){}});
+const slots=[...grid.querySelectorAll('.art')];
+
+let state='idle';
+const G=window.gsap;
+const motion=!!G&&!reduce;
+const cards=[...grid.querySelectorAll('.card')];
+if(G){G.set(itEls,{xPercent:-50,yPercent:-50,transform:'',opacity:0});
+  itEls.forEach((el,i)=>G.set(el.firstElementChild,{transform:'',rotation:ITEMS[i].tilt,transformPerspective:520}));
+  G.set(basket,{transformOrigin:'19% 0%'});}
+let fillTl;
+
+function fill(){
+  if(state!=='idle')return;
+  if(!motion){state='skip';reveal();return}
+  state='filling';
+  const go=$('#go');G.to(go,{opacity:0,scale:.9,duration:.25,ease:'power2.in',onComplete:()=>go.remove()});
+  fillTl=G.timeline({onComplete:()=>G.delayedCall(.9,reveal)});
+  itEls.forEach((el,i)=>{
+    const drop=el.getBoundingClientRect().bottom+80,t=i*.55,tilt=ITEMS[i].tilt;
+    fillTl.set(el,{opacity:1,y:-drop},t)
+      .to(el,{y:0,duration:.85,ease:'power3.in'},t)
+      .fromTo(el.firstElementChild,{rotation:tilt*-3},{rotation:tilt,duration:.85,ease:'sine.out'},t)
+      // the stocking takes the weight and settles
+      .to(basket,{keyframes:[
+        {rotation:i%2?-2.2:2.2,scaleY:1.03,duration:.16,ease:'power2.out'},
+        {rotation:0,scaleY:1,duration:1.1,ease:'elastic.out(1,0.35)'}]},t+.72);
+  });
+}
+
+function reveal(){
+  if(state==='revealed'||state==='revealing')return;
+  const instant=!motion||state==='skip'&&!fillTl;
+  state='revealing';
+  if(fillTl){fillTl.kill();G.killTweensOf(basket);G.set(basket,{rotation:0,scaleY:1})}
+  scrollTo(0,0);
+  if(instant){slots.forEach((s,i)=>s.innerHTML=artFit(ITEMS[i]));finish(true);return}
+  const sb=basket.getBoundingClientRect(),cuff=sb.top+sb.height*.092;
+  const tl=G.timeline({onComplete:()=>finish(false)});
+  itEls.forEach((el,i)=>{
+    G.set(el,{opacity:1});
+    const a=el.getBoundingClientRect(),b=slots[i].getBoundingClientRect();
+    const hf=Math.max(0,(a.bottom-cuff)/a.height),rise=hf*a.height+18;
+    const c=document.createElement('div');c.innerHTML=art(ITEMS[i]);
+    Object.assign(c.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',pointerEvents:'none'});
+    c.firstElementChild.style.cssText+=';width:100%;height:100%';
+    // each clone flies in its own full-screen layer, cut off at the cuff until it has climbed out
+    const layer=document.createElement('div');
+    Object.assign(layer.style,{position:'fixed',inset:0,zIndex:30,pointerEvents:'none',clipPath:`polygon(-50% -50%,150% -50%,150% ${cuff}px,-50% ${cuff}px)`});
+    layer.appendChild(c);document.body.appendChild(layer);el.style.visibility='hidden';
+    const [fw,fh]=fit(ITEMS[i]),side=Math.max(fw,fh)*b.width,sx=side/a.width,
+      dx=b.left+(b.width-side)/2-a.left,dy=b.top+(b.height-side)/2-a.top,r=ITEMS[i].tilt,t=i*.14;
+    G.set(c,{transformOrigin:'0 0',rotation:r,transformPerspective:520});
+    tl.to(c,{y:-rise,duration:.55,ease:'power2.out',onComplete:()=>layer.style.clipPath='none'},t)
+      // the sideways and downward moves use different eases, so the path curves
+      .to(c,{x:dx,duration:1.05,ease:'power2.inOut'},t+.5)
+      .to(c,{y:dy,duration:1.05,ease:'back.in(1.15)'},t+.5)
+      .to(c,{scale:sx,rotation:0,duration:1.05,ease:'power2.inOut',
+        onComplete:()=>{slots[i].innerHTML=artFit(ITEMS[i]);layer.remove()}},t+.5);
+  });
+  tl.to(stage,{opacity:0,duration:.7,ease:'power1.inOut',onStart:()=>stage.style.pointerEvents='none'},.55);
+}
+
+function finish(instant){
+  stage.style.display='none';state='revealed';
+  const fades=cards.map(c=>[...c.querySelectorAll('.fade')]).flat();
+  if(instant||!G){fades.forEach(f=>{f.style.opacity=1;f.style.transform='none'});return}
+  G.to(fades,{opacity:1,y:0,duration:.6,ease:'power2.out',stagger:.06});
+}
+
+$('#go').addEventListener('click',fill);
+$('#skip').addEventListener('click',()=>{if(state==='filling'||state==='idle'){if(state==='idle')state='skip';reveal()}});
+$('#again').addEventListener('click',()=>location.reload());
+if(!motion){state='skip';reveal()}
+else G.delayedCall(1.2,fill);
+}
+</script>
+</body>
+</html>
