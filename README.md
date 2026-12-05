@@ -9,7 +9,7 @@ A Christmas wish list that Amelia sends to her brother Andrew. A red velvet stoc
 | `index.html` | The whole page: HTML, CSS and JavaScript in one file. |
 | `argyle.jpg` | The repeating argyle background tile. |
 | `stocking.webp` | The stocking cutout. |
-| `toolbox.webp`, `sweatpants.webp`, `candle.webp` | Cutout product photos for each item. |
+| `toolbox.webp`, `sweatpants.webp` | Cutout product photos for each item. |
 
 ## Editing the list
 
